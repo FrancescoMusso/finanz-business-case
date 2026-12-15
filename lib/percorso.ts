@@ -35,6 +35,10 @@ export const PERCORSO = {
   kiwiTraguardo: 150,
 };
 
+// La copertina occupa la larghezza del telefono meno i margini (max 343 px):
+// next/image ne scarica una versione di quella misura, in AVIF o WebP.
+export const COVER_SIZES = "(min-width: 375px) 343px, calc(100vw - 32px)";
+
 export const LEZIONI: Lezione[] = [
   {
     emoji: "🛡️",

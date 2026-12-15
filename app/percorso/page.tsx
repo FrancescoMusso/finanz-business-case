@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useUtente } from "@/components/Providers";
 import { BarraProgresso, ChipStato, Icona, TastoTondo } from "@/components/ui";
-import { LEZIONI, PERCORSO } from "@/lib/percorso";
+import { COVER_SIZES, LEZIONI, PERCORSO } from "@/lib/percorso";
 import { segnaAperturaDallaMappa } from "@/lib/navigazione";
 
 // Path Started parte una volta per utente e per sessione, all'apertura del percorso.
@@ -65,8 +66,15 @@ export default function MappaPercorso() {
       </div>
 
       <div className="px-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={PERCORSO.cover} alt="" className="aspect-[3/2] w-full rounded-3xl object-cover" />
+        <Image
+          src={PERCORSO.cover}
+          alt=""
+          width={912}
+          height={608}
+          sizes={COVER_SIZES}
+          preload
+          className="aspect-[3/2] w-full rounded-3xl object-cover"
+        />
         <p className="mt-5 flex items-center gap-2 text-sm tracking-wide text-muted uppercase">
           <span className="grid size-8 place-items-center rounded-full bg-soft">⭐</span>
           {PERCORSO.livello}
