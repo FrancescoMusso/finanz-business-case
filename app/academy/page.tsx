@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useUtente } from "@/components/Providers";
 import { BarraProgresso, BottomNav, ChipStato } from "@/components/ui";
-import { LEZIONI, PERCORSO } from "@/lib/percorso";
+import { COVER_SIZES, LEZIONI, PERCORSO } from "@/lib/percorso";
 
 const ALTRI = [
   { emoji: "🌱", titolo: "Investire con gli ETF", livello: "Base", capitoli: 10, sfondo: "from-[#c9a24a] to-[#5b4a1c]" },
@@ -26,8 +27,15 @@ export default function Academy() {
       <h2 className="px-4 pt-6 text-[28px] font-bold tracking-tight">📖 Continua a studiare</h2>
       <div className="px-4 pt-4">
         <Link href="/percorso" className="block overflow-hidden rounded-3xl border-[1.5px] border-line transition active:scale-[0.98]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={PERCORSO.cover} alt="" className="aspect-[16/9] w-full object-cover" />
+          <Image
+            src={PERCORSO.cover}
+            alt=""
+            width={912}
+            height={608}
+            sizes={COVER_SIZES}
+            preload
+            className="aspect-[16/9] w-full object-cover"
+          />
           <div className="flex flex-col gap-3 p-5">
             <span className="flex items-center gap-2 text-sm tracking-wide text-muted uppercase">
               <span className="grid size-8 place-items-center rounded-full bg-soft">⭐</span>

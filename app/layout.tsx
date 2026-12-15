@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Color_Emoji, Passion_One } from "next/font/google";
+import { Inter, Passion_One } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/Providers";
 import { EventLog } from "@/components/EventLog";
 import "./globals.css";
@@ -7,7 +8,14 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const passion = Passion_One({ variable: "--font-passion", weight: ["400", "700"], subsets: ["latin"] });
 // Stesse emoji su ogni sistema operativo, come nell'app.
-const emoji = Noto_Color_Emoji({ variable: "--font-emoji", weight: "400", subsets: ["emoji"] });
+// Noto Color Emoji ridotto alle sole emoji del prototipo (circa 34 KB invece di circa 1,35 MB):
+// dopo aver aggiunto una emoji, rigeneralo con `npm run emoji-font`.
+const emoji = localFont({
+  src: "./fonts/noto-color-emoji.woff2",
+  variable: "--font-emoji",
+  display: "swap",
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: "Finanz · Percorso Assicurazioni",
